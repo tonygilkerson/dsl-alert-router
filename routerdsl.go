@@ -119,3 +119,59 @@ func toFloat64(v any) (float64, bool) {
 		return 0, false
 	}
 }
+
+type Alert struct {
+	Muted      bool
+	Severity   string
+	AgeMinutes float64
+}
+
+func Evaluate(spec RouterSpec, a Alert) (string, bool) {
+	for _, r := range spec.Rules {
+		switch r.When.Field {
+		case "muted":
+			want, ok := r.When.Value.(bool)
+			if !ok {
+				continue
+			}
+			if (r.When.Op == "==" && a.Muted == want) || (r.When.Op == "!=" && a.Muted != want) {
+				return r.Route, true
+			}
+		case "severity":
+			want, ok := r.When.Value.(string)
+			if !ok {
+				continue
+			}
+			if (r.When.Op == "==" && a.Severity == want) || (r.When.Op == "!=" && a.Severity != want) {
+				return r.Route, true
+			}
+		case "age_minutes":
+			want, ok := toFloat64(r.When.Value)
+			if !ok {
+				continue
+			}
+			if matchNum(a.AgeMinutes, r.When.Op, want) {
+				return r.Route, true
+			}
+		}
+	}
+	return "", false
+}
+
+func matchNum(got float64, op string, want float64) bool {
+	switch op {
+	case ">=":
+		return got >= want
+	case "<=":
+		return got <= want
+	case ">":
+		return got > want
+	case "<":
+		return got < want
+	case "==":
+		return got == want
+	default:
+		return false
+	}
+}
+
