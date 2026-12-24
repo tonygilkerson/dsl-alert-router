@@ -1,0 +1,13 @@
+rules:
+  - name: dup
+    when: { field: muted, op: "==", value: true }
+    route: silent
+  - name: dup
+    when: { field: severity, op: "==", value: urgent }
+    route: sms
+  - name: after-catch-all
+    when: { field: age_minutes, op: ">=", value: 0 }
+    route: digest
+  - name: shadowed
+    when: { field: age_minutes, op: ">", value: 60 }
+    route: page

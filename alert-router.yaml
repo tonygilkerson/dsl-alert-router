@@ -1,0 +1,28 @@
+rules:
+  - name: muted-suppressed
+    when:
+      field: muted
+      op: "=="
+      value: true
+    route: silent
+
+  - name: critical-page
+    when:
+      field: severity
+      op: "=="
+      value: critical
+    route: page
+
+  - name: stale-digest
+    when:
+      field: age_minutes
+      op: ">="
+      value: 30
+    route: digest
+
+  - name: catch-all
+    when:
+      field: age_minutes
+      op: ">="
+      value: 0
+    route: silent

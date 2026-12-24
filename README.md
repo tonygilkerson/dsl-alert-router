@@ -1,2 +1,3 @@
 # dsl-alert-router
-a tiny alert router used to learn about DSLs
+
+A tiny alert router used to learn about DSLs
