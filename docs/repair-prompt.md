@@ -1,7 +1,10 @@
 # Repair Prompt
 
 Fix this alert-router YAML so ParseRouterSpec and ValidateRouterSpec pass with zero diagnostics.
+
 Do not add new keys (KnownFields is enabled).
+
+Do not edit any project files.  Just respond with the alert-router YAML after it is fixed.
 
 Allowed fields & rules:
 
@@ -19,7 +22,7 @@ rules[1](dup).route: invalid "sms" (valid: [silent digest page])
 rules[1](dup).when.value: expected severity in [info warning critical], got urgent
 rules[3](shadowed): unreachable rule after catch-all
 
-YAML:
+alert-router YAML:
 
 ```yaml
 rules:
